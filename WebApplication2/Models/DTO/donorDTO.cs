@@ -22,7 +22,7 @@ namespace WebApplication2.Models.DTO
         
         /// <summary>כתובת של התורם</summary>
         [StringLength(200, ErrorMessage = "כתובת לא יכולה להיות יותר מ-200 תווים")]
-        public string Address { get; set; } = string.Empty;
+        public string? Address { get; set; }
 
         /// <summary>רשימת המתנות שתרם התורם</summary>
         public List<GiftDTO> Gifts { get; set; } = new List<GiftDTO>();

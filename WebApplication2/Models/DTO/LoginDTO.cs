@@ -10,11 +10,11 @@ namespace WebApplication2.Models.DTO
         /// <summary>דוא"ל של המשתמש</summary>
         [Required(ErrorMessage = "דוא״ל הוא חובה")]
         [EmailAddress(ErrorMessage = "דוא״ל אינו תקני")]
-        public string Email { get; set; } = null!;
+        public required string Email { get; set; }
         
         /// <summary>סיסמה של המשתמש</summary>
         [Required(ErrorMessage = "סיסמה היא חובה")]
         [StringLength(100, MinimumLength = 6, ErrorMessage = "סיסמה חייבת להיות לפחות 6 תווים")]
-        public string Password { get; set; } = null!;
+        public required string Password { get; set; }
     }
 }

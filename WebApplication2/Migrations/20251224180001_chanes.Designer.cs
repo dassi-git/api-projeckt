@@ -13,7 +13,9 @@ namespace WebApplication2.Migrations
 {
     [DbContext(typeof(StoreContext))]
     [Migration("20251224180001_chanes")]
+#pragma warning disable CS8981
     partial class chanes
+#pragma warning restore CS8981
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

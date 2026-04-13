@@ -7,6 +7,7 @@ using Microsoft.IdentityModel.Tokens; // מייבא סוגי טוקן
 using Microsoft.OpenApi.Models; // מייבא סוגי OpenAPI
 using System.Text; // מייבא Encoding
 using AutoMapper; // מייבא AutoMapper
+using WebApplication2.Constants;
 using WebApplication2.Extensions; // מייבא Extension Methods עבור Middlewares
 using System.Text.Json.Serialization; // מייבא JsonNamingPolicy
 using Microsoft.Extensions.Caching.StackExchangeRedis;
@@ -24,7 +25,7 @@ using Microsoft.Extensions.Caching.StackExchangeRedis;
 var builder = WebApplication.CreateBuilder(args);
 
 // מפתח סימטרי לשימוש בחתימת JWT
-var jwtSecretKey = builder.Configuration["Jwt:SecretKey"] ?? "YourSuperSecretKeyHere1234567890!";
+var jwtSecretKey = builder.Configuration[AppConstants.JwtSecretKey] ?? throw new InvalidOperationException("JWT secret key is not configured.");
 var key = Encoding.ASCII.GetBytes(jwtSecretKey);
 
 // -----------------------------
@@ -55,20 +56,20 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "My Auction API", Version = "v1" });
-    c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    c.AddSecurityDefinition(JwtBearerDefaults.AuthenticationScheme, new OpenApiSecurityScheme
     {
         Description = "אנא הכנס את ה-Token בפורמט הזה: Bearer {your_token}",
         Name = "Authorization",
         In = ParameterLocation.Header,
         Type = SecuritySchemeType.ApiKey,
-        Scheme = "Bearer"
+        Scheme = JwtBearerDefaults.AuthenticationScheme
     });
     c.AddSecurityRequirement(new OpenApiSecurityRequirement
     {
         {
             new OpenApiSecurityScheme
             {
-                Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" }
+                Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = JwtBearerDefaults.AuthenticationScheme }
             },
             new string[] {}
         }
@@ -136,18 +137,17 @@ builder.Services.AddRazorPages();
 // הוספת שירות ה-Redis לפרויקט
 builder.Services.AddStackExchangeRedisCache(options =>
 {
-    // אנחנו אומרים לו לחפש שרת בשם "redis" (כמו שקראנו לו ב-Docker Compose)
-    options.Configuration = "redis:6379"; 
-    // שם סכמה כללי כדי שלא יתערבב עם אפליקציות אחרות
-    options.InstanceName = "MyApi_"; 
+    options.Configuration = builder.Configuration[AppConstants.RedisConnectionString] ?? "redis:6379";
+    options.InstanceName = builder.Configuration[AppConstants.RedisInstanceName] ?? "MyApi_";
 });
 
 // הוספת CORS לאנגולר
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAngular", policy =>
+    options.AddPolicy(AppConstants.CorsPolicyAllowAngular, policy =>
     {
-        policy.WithOrigins("http://localhost:4200")
+        var allowedOrigins = builder.Configuration.GetSection(AppConstants.CorsAllowedOrigins).Get<string[]>() ?? new[] { "http://localhost:4200" };
+        policy.WithOrigins(allowedOrigins)
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials();
@@ -173,7 +173,7 @@ app.UseRequestResponseLogging();
     // app.UseHsts();
 // }
 
-app.UseCors("AllowAngular");
+app.UseCors(AppConstants.CorsPolicyAllowAngular);
 app.UseStaticFiles();
 app.UseRouting();
 

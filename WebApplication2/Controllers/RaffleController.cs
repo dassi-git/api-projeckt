@@ -4,6 +4,7 @@ using WebApplication2.BLL;
 using WebApplication2.DAL;
 using WebApplication2.Models;
 using WebApplication2.Models.DTO;
+using WebApplication2.Constants;
 
 namespace WebApplication2.Controllers
 {
@@ -19,7 +20,15 @@ namespace WebApplication2.Controllers
         }
         
         [HttpPost("run/{giftId}")]
-        [Authorize(Roles = "Manager")]
+        [Authorize(Roles = AppConstants.ManagerRole)]
+        /// <summary>
+        /// Runs a raffle for a specific gift. Requires manager role.
+        /// </summary>
+        /// <param name="giftId">The ID of the gift to raffle.</param>
+        /// <returns>The winner information.</returns>
+        /// <response code="200">Raffle completed successfully, returns winner data.</response>
+        /// <response code="400">Bad request if no tickets for the gift or other errors.</response>
+        /// <response code="401">Unauthorized if not manager.</response>
         public async Task<IActionResult> RunRaffle(int giftId)
         {
             try

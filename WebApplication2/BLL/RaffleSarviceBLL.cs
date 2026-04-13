@@ -24,7 +24,7 @@ namespace WebApplication2.BLL
             _logger = logger;
         }
         
-        public async Task<WinnerModel> RunRaffle(int giftId)
+        public async Task<WinnerModel?> RunRaffle(int giftId)
         {
             _logger.LogInformation("התחילה הגרלה עבור מתנה {GiftId}", giftId);
 
@@ -37,10 +37,10 @@ namespace WebApplication2.BLL
 
             {
                 var tickets = await _Storecontext.OrderTicket
-          .Where(ot => ot.GiftId == giftId && ot.Order.IsDraft == false)
+          .Where(ot => ot.GiftId == giftId && ot.Order!.IsDraft == false)
           .Select(ot => new
           {
-              UserId = ot.Order.UserId,
+              UserId = ot.Order!.UserId,
               Quantity = ot.Quantity
           })
           .ToListAsync();

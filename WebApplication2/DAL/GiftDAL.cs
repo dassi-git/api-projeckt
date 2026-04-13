@@ -34,7 +34,7 @@ namespace WebApplication2.DAL
                 query = query.Where(g => EF.Functions.Like(g.Name, $"%{name}%"));
 
             if (!string.IsNullOrEmpty(donorName))
-                query = query.Where(g => EF.Functions.Like(g.Donor.Name, $"%{donorName}%"));
+                query = query.Where(g => EF.Functions.Like(g.Donor!.Name, $"%{donorName}%"));
 
             if (minPurchasers.HasValue)
             {
@@ -53,10 +53,11 @@ namespace WebApplication2.DAL
                 var dto = _mapper.Map<GiftDTO>(gift);
                 
                 var ticketCount = await _context.OrderTicket
-                    .Where(t => t.GiftId == gift.Id && t.Order.IsDraft == false)
+                    .Where(t => t.GiftId == gift.Id && t.Order!.IsDraft == false)
                     .SumAsync(t => (int?)t.Quantity);
                 dto.TicketsSold = ticketCount ?? 0;
                 
+                // בדיקה אם יש זוכה
                 var hasWinner = await _context.Winners.AnyAsync(w => w.GiftId == gift.Id);
                 dto.HasWinner = hasWinner;
                 
@@ -157,7 +158,7 @@ namespace WebApplication2.DAL
                 
                 // ספירת כרטיסים שנמכרו (רק הזמנות מאושרות, לא טיוטות)
                 var ticketCount = await _context.OrderTicket
-                    .Where(t => t.GiftId == gift.Id && t.Order.IsDraft == false)
+                    .Where(t => t.GiftId == gift.Id && t.Order!.IsDraft == false)
                     .SumAsync(t => (int?)t.Quantity);
                 dto.TicketsSold = ticketCount ?? 0;
                 
@@ -191,7 +192,7 @@ namespace WebApplication2.DAL
                     {
                         GiftId = x.Gift.Id,
                         GiftName = x.Gift.Name,
-                        WinnerName = winner != null ? winner.User.Name : null
+                        WinnerName = winner != null ? winner.User!.Name : null
                     })
                 .ToListAsync();
         }

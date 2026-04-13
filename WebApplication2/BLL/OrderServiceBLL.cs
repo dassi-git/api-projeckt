@@ -73,9 +73,8 @@ namespace WebApplication2.BLL
                 OrderItems = orderTickets
             };
 
-            // אם IOrderDal.AddOrder הוא סינכרוני – נשמור קריאה סינכרונית (אפשר לעדכן ל‑AddOrderAsync מאוחר יותר)
-            var orderId = await Task.Run(() => _orderDal.AddOrder(newOrder));
-            return orderId; // <-- Fixed: return int directly, not Task<int>
+            var orderId = await _orderDal.AddOrder(newOrder);
+            return orderId;
         }
 
         public async Task<List<OrderDTO>> GetUserHistoryAsync(int userId)

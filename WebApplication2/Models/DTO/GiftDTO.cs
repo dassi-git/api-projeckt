@@ -17,7 +17,7 @@ namespace WebApplication2.Models.DTO
         [Required(ErrorMessage = "שם המתנה הוא חובה")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "שם המתנה חייב להיות בין 2 ל-100 תווים")]
         [JsonPropertyName("name")]
-        public string Name { get; set; }
+        public required string Name { get; set; }
         
         /// <summary>תיאור המתנה</summary>
         [StringLength(500, ErrorMessage = "התיאור לא יכול להיות יותר מ-500 תווים")]
@@ -39,13 +39,13 @@ namespace WebApplication2.Models.DTO
         [Required(ErrorMessage = "קטגוריה היא חובה")]
         [StringLength(50, MinimumLength = 1, ErrorMessage = "קטגוריה חייבת להיות בין 1 ל-50 תווים")]
         [JsonPropertyName("category")]
-        public string Category { get; set; }
+        public required string Category { get; set; }
         
         /// <summary>שם התורם של המתנה</summary>
         [Required(ErrorMessage = "שם התורם הוא חובה")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "שם התורם חייב להיות בין 2 ל-100 תווים")]
         [JsonPropertyName("donorName")]
-        public string DonorName { get; set; }
+        public required string DonorName { get; set; }
         
         [JsonPropertyName("ticketsSold")]
         public int? TicketsSold { get; set; }

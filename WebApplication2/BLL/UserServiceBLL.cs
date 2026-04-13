@@ -30,7 +30,7 @@ namespace WebApplication2.BLL // BLL namespace
             }
 
             // Validate password strength
-            if (!IsValidPassword(userDto.Password))
+            if (!IsValidPassword(userDto.Password ?? string.Empty))
             {
                 throw new ArgumentException("Password must be at least 6 characters long and contain a number.");
             }
@@ -55,7 +55,7 @@ namespace WebApplication2.BLL // BLL namespace
             await _userDal.Add(userDto); // Await Add as well
         }
 
-        public async Task<UserDto> ValidateUser(string email, string password)
+        public async Task<UserDto?> ValidateUser(string email, string password)
         {
             // שליפת המשתמש המלא כולל הסיסמה
             var user = await _userDal.GetFullUserByEmailAsync(email);
@@ -69,7 +69,8 @@ namespace WebApplication2.BLL // BLL namespace
                     Id = user.Id,
                     Email = user.Email,
                     Role = user.Role.ToString(),
-                    Name = user.Name
+                    Name = user.Name,
+                    Phone = string.Empty
                 };
             }
             return null;

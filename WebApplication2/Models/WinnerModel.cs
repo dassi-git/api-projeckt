@@ -6,8 +6,8 @@ namespace WebApplication2.Models
     {
         public int Id { get; set; }
         public int GiftId { get; set; }
-        public GiftModel Gift { get; set; }
+        public GiftModel? Gift { get; set; }
         public int UserId { get; set; }
-        public UserModel User { get; set; }
+        public UserModel? User { get; set; }
     }
 }

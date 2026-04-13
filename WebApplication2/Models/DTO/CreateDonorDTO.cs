@@ -13,6 +13,6 @@ namespace WebApplication2.Models.DTO
         public string Email { get; set; } = null!;
         
         [StringLength(200, ErrorMessage = "כתובת לא יכולה להיות יותר מ-200 תווים")]
-        public string Address { get; set; } = string.Empty;
+        public string? Address { get; set; }
     }
 }

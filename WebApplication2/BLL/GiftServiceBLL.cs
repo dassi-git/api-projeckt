@@ -12,10 +12,11 @@ namespace WebApplication2.BLL
         private readonly IOrderDal _orderDal;
         private readonly ILogger<GiftServiceBLL> _logger;
 
-        public GiftServiceBLL(IGiftDal giftDal, IOrderDal orderDal ,ILogger<GiftServiceBLL>logger)
+        public GiftServiceBLL(IGiftDal giftDal, IOrderDal orderDal ,ILogger<GiftServiceBLL> logger)
         {
             _giftDal = giftDal ?? throw new ArgumentNullException(nameof(giftDal));
             _orderDal = orderDal ?? throw new ArgumentNullException(nameof(orderDal));
+            _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         }
 
         public async Task<List<GiftDTO>> GetAllGiftsAsync()
@@ -54,7 +55,7 @@ namespace WebApplication2.BLL
                 // 2. אם לא קיימת, ממשיכים להוספה רגילה
                 await _giftDal.Add(gift);
             }
-            catch (BusinessException ex)
+            catch (BusinessException)
             {
                 throw;
             }

@@ -33,7 +33,7 @@ namespace WebApplication2.Models.DTO
         /// <summary>שם המתנה</summary>
         [Required(ErrorMessage = "שם המתנה הוא חובה")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "שם המתנה חייב להיות בין 2 ל-100 תווים")]
-        public string GiftName { get; set; }
+        public required string GiftName { get; set; }
         
         /// <summary>מספר הרוכשים/כרטיסים למתנה זו</summary>
         [Required(ErrorMessage = "מספר הרוכשים הוא חובה")]

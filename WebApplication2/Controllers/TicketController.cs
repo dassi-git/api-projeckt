@@ -4,6 +4,7 @@ using System;
 using System.Threading.Tasks;
 using WebApplication2.BLL;
 using WebApplication2.Models.DTO;
+using WebApplication2.Constants;
 
 namespace WebApplication2.Controllers
 {
@@ -22,6 +23,15 @@ namespace WebApplication2.Controllers
 
         [HttpPost("checkout")]
         [Authorize]
+        /// <summary>
+        /// Processes a checkout for the user's order.
+        /// </summary>
+        /// <param name="orderDto">The order data including items.</param>
+        /// <returns>A success message with order ID.</returns>
+        /// <response code="200">Order placed successfully.</response>
+        /// <response code="400">Bad request if cart is empty or business logic error.</response>
+        /// <response code="401">Unauthorized if user not identified.</response>
+        /// <response code="500">Internal server error.</response>
         public async Task<IActionResult> Checkout([FromBody] OrderDTO orderDto)
         {
             if (orderDto == null || orderDto.OrderItems == null || orderDto.OrderItems.Count == 0)
@@ -55,7 +65,15 @@ namespace WebApplication2.Controllers
         }
 
         [HttpGet("purchasers/{giftId}")]
-        [Authorize(Roles = "Manager")]
+        [Authorize(Roles = AppConstants.ManagerRole)]
+        /// <summary>
+        /// Retrieves purchasers for a specific gift. Requires manager role.
+        /// </summary>
+        /// <param name="giftId">The ID of the gift.</param>
+        /// <returns>A list of purchasers.</returns>
+        /// <response code="200">Returns the list of purchasers.</response>
+        /// <response code="401">Unauthorized if not manager.</response>
+        /// <response code="404">Not found if no purchasers.</response>
         public async Task<IActionResult> GetPurchasers(int giftId)
         {
             var purchasers = await _orderBll.GetPurchasersForGiftAsync(giftId);
@@ -67,7 +85,14 @@ namespace WebApplication2.Controllers
         }
 
         [HttpGet("all")]
-        [Authorize(Roles = "Manager")]
+        [Authorize(Roles = AppConstants.ManagerRole)]
+        /// <summary>
+        /// Retrieves all orders. Requires manager role.
+        /// </summary>
+        /// <returns>A list of all orders.</returns>
+        /// <response code="200">Returns the list of orders.</response>
+        /// <response code="401">Unauthorized if not manager.</response>
+        /// <response code="500">Internal server error.</response>
         public async Task<IActionResult> GetAllOrders()
         {
             try
@@ -82,6 +107,14 @@ namespace WebApplication2.Controllers
         }
 
         [HttpGet("user/history/{userId}")]
+        /// <summary>
+        /// Retrieves order history for a specific user.
+        /// </summary>
+        /// <param name="userId">The ID of the user.</param>
+        /// <returns>The user's order history.</returns>
+        /// <response code="200">Returns the order history.</response>
+        /// <response code="404">Not found if no orders for the user.</response>
+        /// <response code="500">Internal server error.</response>
         public async Task<IActionResult> GetUserOrderHistory(int userId)
         {
             try
@@ -100,6 +133,14 @@ namespace WebApplication2.Controllers
         }
 
         [HttpPost("confirm/{orderId}")]
+        /// <summary>
+        /// Confirms an order.
+        /// </summary>
+        /// <param name="orderId">The ID of the order to confirm.</param>
+        /// <returns>A success message.</returns>
+        /// <response code="200">Order confirmed successfully.</response>
+        /// <response code="404">Not found if order does not exist.</response>
+        /// <response code="500">Internal server error.</response>
         public async Task<IActionResult> ConfirmOrder(int orderId)
         {
             try
@@ -119,6 +160,15 @@ namespace WebApplication2.Controllers
 
         [HttpPost("{orderId}/add-item")]
         [AllowAnonymous]
+        /// <summary>
+        /// Adds an item to an existing order. No authorization required.
+        /// </summary>
+        /// <param name="orderId">The ID of the order.</param>
+        /// <param name="request">The item details to add.</param>
+        /// <returns>A success message.</returns>
+        /// <response code="200">Item added successfully.</response>
+        /// <response code="400">Bad request if business logic error.</response>
+        /// <response code="500">Internal server error.</response>
         public async Task<IActionResult> AddItemToOrder(int orderId, [FromBody] AddItemRequest request)
         {
             try

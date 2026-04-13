@@ -183,7 +183,7 @@ namespace WebApplication2.DAL
             throw new ArgumentException("Invalid expression");
         }
 
-        public async Task<UserModel> GetFullUserByEmailAsync(string email)
+        public async Task<UserModel?> GetFullUserByEmailAsync(string email)
         { //שליפת משתמש מלא לפי אימייל
             try
             {

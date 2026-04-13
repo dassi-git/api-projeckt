@@ -8,18 +8,18 @@ namespace WebApplication2.Models.DTO
         
         [Required]
         [StringLength(50)]
-        public string Name { get; set; }
+        public required string Name { get; set; }
         
         [Required]
         [EmailAddress]
-        public string Email { get; set; }
+        public required string Email { get; set; }
         
         [Required]
         [Phone]
         [RegularExpression(@"^[0-9]+$", ErrorMessage = "הטלפון חייב להכיל ספרות בלבד")]
-        public string Phone { get; set; }
+        public required string Phone { get; set; }
         
-        public string Password { get; set; }
+        public string? Password { get; set; }
         // כברירת מחדל, כל מי שנרשם כאן הוא "Customer"
         public string Role { get; set; } = "Customer";
     }

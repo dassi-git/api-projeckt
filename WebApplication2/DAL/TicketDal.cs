@@ -42,7 +42,7 @@ namespace WebApplication2.DAL
             throw new NotImplementedException();
         }
 
-        public List<TicketDTO> GetAllTickets()
+        public Task<List<TicketDTO>> GetAllTickets()
         {
             throw new NotImplementedException();
         }

@@ -7,6 +7,6 @@ namespace WebApplication2.BLL // מרחב ה-Business Logic Layer
         Task AddUser(UserDto userDto); // הגדרה לשיטת רישום/הוספת משתמש
 
         // Add this method to support user validation
-        Task<UserDto> ValidateUser(string email, string password); // הגדרה לשיטת אימות משתמש
+        Task<UserDto?> ValidateUser(string email, string password); // הגדרה לשיטת אימות משתמש
     } // סיום ממשק IUserBll
 } // סיום namespace WebApplication2.BLL

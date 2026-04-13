@@ -13,18 +13,20 @@ namespace WebApplication2.BLL
         }
         public async Task<List<WinnerModel>> GetAllWinners() // מחזיר את כל הזוכים
         {
-            return _winnerDal.GetAllWinners();
+            return await _winnerDal.GetAllWinners();
         }
-        public async Task<WinnerModel> GetWinnerById(int userId) // מחזיר זוכה לפי מזהה משתמש
+
+        public async Task<WinnerModel?> GetWinnerById(int userId) // מחזיר זוכה לפי מזהה משתמש
         {
             return await _winnerDal.WinnerBYId(userId);
+        }
 
-        }
-        public async Task DeleteWinner(int winnerId) // מוסיף זוכה חדש
+        public async Task DeleteWinner(int winnerId) // מוחק זוכה לפי מזהה משתמש
         {
-            _winnerDal.DeleteWinner(winnerId);
+            await _winnerDal.DeleteWinner(winnerId);
         }
-        public async Task AddWinner(WinnerModel winner) // מוחק זוכה לפי מזהה משתמש
+
+        public async Task AddWinner(WinnerModel winner) // מוסיף זוכה חדש
         {
             await _winnerDal.AddWinner(winner);
         }

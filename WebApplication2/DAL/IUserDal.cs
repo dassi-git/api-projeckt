@@ -10,6 +10,6 @@ namespace WebApplication2.DAL // מרחב שמות ל-DAL
         Task Add(UserDto userDto); // הוספת משתמש חדש
         Task<List<UserDto>> GetAll(); // שליפת כל המשתמשים
         Task Delete(int id); // מחיקת משתמש לפי מזהה
-        Task<UserModel> GetFullUserByEmailAsync(string email);
+        Task<UserModel?> GetFullUserByEmailAsync(string email);
     } // סיום ממשק
 } // סיום namespace

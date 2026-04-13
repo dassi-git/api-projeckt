@@ -24,7 +24,7 @@ namespace WebApplication2.DAL
         {
             // בדיקה שיש רוכשים למתנה
             var hasPurchasers = await _context.OrderTicket
-                .AnyAsync(ot => ot.GiftId == winnerModel.GiftId && ot.Order.IsDraft == false);
+                .AnyAsync(ot => ot.GiftId == winnerModel.GiftId && ot.Order!.IsDraft == false);
             
             if (!hasPurchasers)
             {
@@ -42,7 +42,7 @@ namespace WebApplication2.DAL
                 throw new Exception();
             }
         }
-        public async  Task  DeleteWinner(int userId)
+        public async Task DeleteWinner(int userId)
         {
             try
             {
@@ -51,33 +51,30 @@ namespace WebApplication2.DAL
                 if (winner1 != null)
                 {
                     _context.Winners.Remove(winner1);
-                    _ = _context.SaveChangesAsync();
+                    await _context.SaveChangesAsync();
                 }
             }
             catch
             {
                 _logger.LogError("אירעה שגיאה תוך כדי מחיקת זוכה עם מזהה {UserId}", userId);
-                throw new Exception() ; 
+                throw new Exception();
             }
-
         }
 
-        public List<WinnerModel> GetAllWinners()
+        public async Task<List<WinnerModel>> GetAllWinners()
         {
             try
             {
-             var winners= _context.Winners
-                 .Include(w => w.User)
-                 .Include(w => w.Gift)
-                 .ToList();
+                var winners = await _context.Winners
+                    .Include(w => w.User)
+                    .Include(w => w.Gift)
+                    .ToListAsync();
                 return winners;
-
             }
             catch
             {
                 _logger.LogError("אירעה שגיאה תוך כדי שליפת כל הזוכים");
                 throw new Exception();
-
             }
         }
 
@@ -86,7 +83,7 @@ namespace WebApplication2.DAL
         //    throw new NotImplementedException();
         //}
 
-        public async  Task<WinnerModel> WinnerBYId(int userId)
+        public async Task<WinnerModel?> WinnerBYId(int userId)
         {
              try
             {

@@ -28,11 +28,11 @@ namespace WebApplication2.DAL
         {
             return await _context.OrderTicket
                 .AsNoTracking()
-                .Where(t => t.GiftId == giftId && t.Order.IsDraft == true)
+                .Where(t => t.GiftId == giftId && t.Order!.IsDraft == true)
                 .Select(t => new PurchaserDetailsDto
                 {
-                    CustomerName = t.Order.User.Name,
-                    Email = t.Order.User.Email,
+                    CustomerName = t.Order!.User!.Name,
+                    Email = t.Order!.User!.Email,
                     TicketsCount = t.Quantity
                 })
                 .ToListAsync();
@@ -84,7 +84,7 @@ namespace WebApplication2.DAL
         public async Task<bool> HasConfirmedOrdersForGift(int giftId)
         {
             return await _context.OrderTicket
-                .AnyAsync(t => t.GiftId == giftId && t.Order.IsDraft == false);
+                .AnyAsync(t => t.GiftId == giftId && t.Order!.IsDraft == false);
         }
 
         public async Task<bool> ConfirmOrderAsync(int orderId)
@@ -99,7 +99,7 @@ namespace WebApplication2.DAL
             return false;
         }
 
-        public async Task<OrderModel> GetOrderByIdAsync(int orderId)
+        public async Task<OrderModel?> GetOrderByIdAsync(int orderId)
         {
             return await _context.Orders
                 .Include(o => o.OrderItems)
@@ -128,7 +128,7 @@ namespace WebApplication2.DAL
         public async Task<int> GetTotalTicketsSoldAsync()
         {
             return await _context.OrderTicket
-                .Where(t => t.Order.IsDraft == false)
+                .Where(t => t.Order!.IsDraft == false)
                 .SumAsync(t => t.Quantity);
         }
 

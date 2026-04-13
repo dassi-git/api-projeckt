@@ -23,78 +23,90 @@ namespace WebApplication2.Controllers
             _logger = logger;
         }
 
-        /// <summary>
-        /// דוגמה 1: זריקת BusinessException
-        /// סטטוס קוד: 409 Conflict
-        /// </summary>
+/// <summary>
+/// Example of throwing a BusinessException, resulting in 409 Conflict.
+/// </summary>
         [HttpPost("transfer-invalid")]
-        public async Task<IActionResult> TransferInvalidGift(int giftId)
+        /// <summary>
+        /// Example of throwing a BusinessException, resulting in 409 Conflict.
+        /// </summary>
+        /// <param name="giftId">The gift ID (not used in this example).</param>
+        /// <response code="409">Conflict due to business logic error.</response>
+        public Task<IActionResult> TransferInvalidGift(int giftId)
         {
             _logger.LogInformation("ניסיון להעברת מתנה לא תקינה");
-
-            // זה יזרוק BusinessException שיתופסה על ידי ExceptionHandlingMiddleware
             throw new BusinessException("כמות המתנה חייבת להיות גדולה מ-0");
         }
 
-        /// <summary>
-        /// דוגמה 2: זריקת KeyNotFoundException
-        /// סטטוס קוד: 404 Not Found
+/// <summary>
+        /// Example of throwing a KeyNotFoundException, resulting in 404 Not Found.
         /// </summary>
         [HttpGet("get-nonexistent/{id}")]
-        public async Task<IActionResult> GetNonexistentGift(int id)
+        /// <summary>
+        /// Example of throwing a KeyNotFoundException, resulting in 404 Not Found.
+        /// </summary>
+        /// <param name="id">The gift ID that does not exist.</param>
+        /// <response code="404">Not found if the gift does not exist.</response>
+        public Task<IActionResult> GetNonexistentGift(int id)
         {
             _logger.LogInformation("חיפוש מתנה שאינה קיימת: {GiftId}", id);
-
-            // זה יזרוק KeyNotFoundException שיתופסה על ידי ExceptionHandlingMiddleware
             throw new KeyNotFoundException($"המתנה עם ID {id} לא קיימת");
         }
 
-        /// <summary>
-        /// דוגמה 3: זריקת ArgumentException
-        /// סטטוס קוד: 400 Bad Request
+/// <summary>
+        /// Example of throwing an ArgumentException, resulting in 400 Bad Request.
         /// </summary>
         [HttpPost("create-invalid")]
-        public async Task<IActionResult> CreateInvalidGift(string name)
+        /// <summary>
+        /// Example of throwing an ArgumentException, resulting in 400 Bad Request.
+        /// </summary>
+        /// <param name="name">The gift name, which is invalid if empty.</param>
+        /// <returns>A success message if valid.</returns>
+        /// <response code="200">Gift created successfully if name is provided.</response>
+        /// <response code="400">Bad request if name is empty.</response>
+        public Task<IActionResult> CreateInvalidGift(string name)
         {
             if (string.IsNullOrEmpty(name))
             {
                 _logger.LogWarning("ניסיון ליצור מתנה ללא שם");
-
-                // זה יזרוק ArgumentException שיתופסה על ידי ExceptionHandlingMiddleware
                 throw new ArgumentException("שם המתנה לא יכול להיות ריק");
             }
-
-            return Ok(new { message = "מתנה נוצרה בהצלחה" });
+            return Task.FromResult<IActionResult>(Ok(new { message = "מתנה נוצרה בהצלחה" }));
         }
 
-        /// <summary>
-        /// דוגמה 4: שגיאה כללית
-        /// סטטוס קוד: 500 Internal Server Error
+/// <summary>
+        /// Example of throwing a general Exception, resulting in 500 Internal Server Error.
         /// </summary>
         [HttpGet("trigger-error")]
-        public async Task<IActionResult> TriggerError()
+        /// <summary>
+        /// Example of throwing a general Exception, resulting in 500 Internal Server Error.
+        /// </summary>
+        /// <response code="500">Internal server error.</response>
+        public Task<IActionResult> TriggerError()
         {
             _logger.LogError("זריקת שגיאה כללית לבדיקה");
-
-            // זה יזרוק Exception כללית שיתופסה על ידי ExceptionHandlingMiddleware
             throw new Exception("שגיאה כללית בשרת");
         }
 
-        /// <summary>
-        /// דוגמה 5: הצלחה - כל הלוגים יתרשמו
-        /// סטטוס קוד: 200 OK
+/// <summary>
+        /// Example of a successful request, resulting in 200 OK.
         /// </summary>
         [HttpGet("success/{id}")]
-        public async Task<IActionResult> SuccessExample(int id)
+        /// <summary>
+        /// Example of a successful request, resulting in 200 OK.
+        /// </summary>
+        /// <param name="id">The example ID.</param>
+        /// <returns>Success data with ID and timestamp.</returns>
+        /// <response code="200">Request completed successfully.</response>
+        public Task<IActionResult> SuccessExample(int id)
         {
             _logger.LogInformation("הבקשה עברה בהצלחה");
-
-            return Ok(new 
+            return Task.FromResult<IActionResult>(Ok(new 
             { 
                 id = id, 
                 message = "הבקשה בוצעה בהצלחה",
                 timestamp = DateTime.UtcNow
-            });
+            }));
         }
     }
 }

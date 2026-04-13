@@ -4,6 +4,6 @@ namespace WebApplication2.BLL
 {
     public interface IRaffleBLL
     {
-        public Task<WinnerModel> RunRaffle(int giftId);
+        public Task<WinnerModel?> RunRaffle(int giftId);
     }
 }

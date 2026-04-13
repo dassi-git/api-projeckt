@@ -14,17 +14,14 @@ public class TicketServiceBLL : ITicketBLL
         _ticketDal = ticketDal;
     }
 
-    public List<TicketDTO> GetAllTickets() => _ticketDal.GetAllTickets();
+    public Task<List<TicketDTO>> GetAllTickets() => _ticketDal.GetAllTickets();
 
-    public void AddTicket(TicketDTO ticket) => _ticketDal.Create(ticket);
+    public Task<TicketDTO> AddTicket(TicketDTO ticket) => _ticketDal.Create(ticket);
 
-    public void UpdateTicket(TicketDTO ticket) => _ticketDal.Update(ticket);
+    public Task<bool> UpdateTicket(TicketDTO ticket) => _ticketDal.Update(ticket);
 
-    public void DeleteTicket(int id) => _ticketDal.Delete(id);
+    public Task<bool> DeleteTicket(int id) => _ticketDal.Delete(id);
 
-    public Task<TicketDTO> GetTicketId(int id)
-    {
-        return _ticketDal.GetById(id);
-    } 
-    }
+    public Task<TicketDTO> GetTicketId(int id) => _ticketDal.GetById(id);
+}
 

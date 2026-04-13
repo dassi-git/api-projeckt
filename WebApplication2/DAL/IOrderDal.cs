@@ -15,7 +15,7 @@ namespace WebApplication2.DAL
         /// <summary>בדוק אם קיימות רכישות מאושרות (לא טיוטה) למתנה זו</summary>
         Task<bool> HasConfirmedOrdersForGift(int giftId);
         Task<bool> ConfirmOrderAsync(int orderId);
-        Task<OrderModel> GetOrderByIdAsync(int orderId);
+        Task<OrderModel?> GetOrderByIdAsync(int orderId);
         Task<bool> RemoveOrderItemAsync(int orderId, int giftId);
         Task<int> GetConfirmedOrdersCountAsync();
         Task<int> GetTotalTicketsSoldAsync();

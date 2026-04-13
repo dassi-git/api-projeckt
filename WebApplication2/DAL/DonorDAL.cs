@@ -43,7 +43,7 @@ namespace WebApplication2.DAL
                 query = query.Where(d => d.Email.Contains(email));
 
             if (!string.IsNullOrEmpty(giftName))
-                query = query.Where(d => d.Gifts.Any(g => g.Name.Contains(giftName)));
+                query = query.Where(d => d.Gifts!.Any(g => g.Name.Contains(giftName)));
 
             return await query
                 .AsNoTracking()

@@ -6,12 +6,12 @@ namespace WebApplication2.DAL
 {
     public interface IWinnerDAL
     {
-     public  Task AddWinner(WinnerModel winner);
-        public Task DeleteWinner(int userId);
+        Task AddWinner(WinnerModel winner);
+        Task DeleteWinner(int userId);
         //public   Task UpdateWinner(WinnerModel winner);
-        public Task<WinnerModel> WinnerBYId(int userId);
+        Task<WinnerModel?> WinnerBYId(int userId);
         // פונקציה חדשה לשליפת כל הזוכים
-        public  List<WinnerModel> GetAllWinners();
-        public Task<bool> IsGiftAlreadyWonAsync(int giftId);
+        Task<List<WinnerModel>> GetAllWinners();
+        Task<bool> IsGiftAlreadyWonAsync(int giftId);
 }
 }

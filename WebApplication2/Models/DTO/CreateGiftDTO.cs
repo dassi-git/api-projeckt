@@ -6,7 +6,7 @@ namespace WebApplication2.Models.DTO
     {
         [Required(ErrorMessage = "שם המתנה הוא חובה")]
         [StringLength(200, MinimumLength = 2, ErrorMessage = "שם המתנה חייב להיות בין 2 ל-200 תווים")]
-        public string Name { get; set; } = null!;
+        public required string Name { get; set; }
 
         [StringLength(500, ErrorMessage = "תיאור לא יכול להיות יותר מ-500 תווים")]
         public string Description { get; set; } = string.Empty;

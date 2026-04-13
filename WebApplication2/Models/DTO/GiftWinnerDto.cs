@@ -15,7 +15,7 @@ namespace WebApplication2.Models.DTO
         /// <summary>שם המתנה</summary>
         [Required(ErrorMessage = "שם המתנה הוא חובה")]
         [StringLength(100, MinimumLength = 2, ErrorMessage = "שם המתנה חייב להיות בין 2 ל-100 תווים")]
-        public string GiftName { get; set; }
+        public required string GiftName { get; set; }
         
         /// <summary>שם הזוכה (עשוי להיות ריק אם לא הוחלט זוכה עדיין)</summary>
         [StringLength(100, MinimumLength = 2, ErrorMessage = "שם הזוכה חייב להיות בין 2 ל-100 תווים")]
